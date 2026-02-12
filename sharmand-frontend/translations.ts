@@ -10,7 +10,7 @@ export const translations = {
       register: "حساب جديد",
     },
     hero: {
-      subtitle: "شاراماند فوي",
+      subtitle: "",
       title: "قمة الفخامة في",
       titleHighlight: "الذهب البرازيلي",
       ctaCatalog: "تصفح المجموعة",
