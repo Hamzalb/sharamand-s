@@ -36,8 +36,8 @@ export const Auth: React.FC<AuthProps> = ({
   const fillDemoAdmin = () => {
     setFormData((prev) => ({
       ...prev,
-      email: "admin@admin.com",
-      password: "admin",
+      email: "Omar_Sharamand@gmail.com",
+      password: "lo2005ha",
     }));
     setError("");
   };

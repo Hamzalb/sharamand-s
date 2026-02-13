@@ -8,7 +8,7 @@ const seedAdmin = async () => {
     await connectDB();
 
     // Check if admin already exists
-    const existingAdmin = await Admin.findOne({ email: "admin@admin.com" });
+    const existingAdmin = await Admin.findOne({ email: "Omar_Sharamand@gmail.com" });
 
     if (existingAdmin) {
       console.log("✓ Admin user already exists");
@@ -18,14 +18,14 @@ const seedAdmin = async () => {
     // Create new admin user
     const admin = new Admin({
       name: "Admin",
-      email: "admin@admin.com",
-      password: "admin",
+      email: "Omar_Sharamand@gmail.com",
+      password: "",
     });
 
     await admin.save();
     console.log("✓ Successfully created admin user");
-    console.log(`  - Email: admin@admin.com`);
-    console.log(`  - Password: admin`);
+    console.log(`  - Email: Omar_Sharamand@gmail.com`);
+    console.log(`  - Password: lo2005ha`);
 
     process.exit(0);
   } catch (error) {
@@ -35,3 +35,4 @@ const seedAdmin = async () => {
 };
 
 seedAdmin();
+lo2005ha

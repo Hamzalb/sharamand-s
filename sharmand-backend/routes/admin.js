@@ -96,4 +96,34 @@ router.post("/login", async (req, res) => {
   }
 });
 
+// @route   DELETE api/admin/:email
+// @desc    Delete an admin account
+// @access  Private (admin only)
+router.delete("/:email", async (req, res) => {
+  const { email } = req.params;
+
+  try {
+    // Find the admin to be deleted
+    const adminToDelete = await Admin.findOne({ email });
+
+    if (!adminToDelete) {
+      return res.status(404).json({ msg: "Admin not found" });
+    }
+
+    // Prevent deletion of the last admin account
+    const totalAdmins = await Admin.countDocuments();
+    if (totalAdmins <= 1) {
+      return res.status(400).json({ msg: "Cannot delete the last admin account" });
+    }
+
+    // Delete the admin
+    await Admin.deleteOne({ email });
+
+    res.json({ msg: `Admin account ${email} has been deleted successfully` });
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).send("Server Error");
+  }
+});
+
 module.exports = router;
